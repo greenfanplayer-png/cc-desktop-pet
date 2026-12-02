@@ -6,8 +6,8 @@ on:
   push:
     paths:
       - 'cc-desktop-pet-project.zip'
-      - 'cc_pet.png'
       - 'app/src/main/res/drawable/cc_pet.png'
+      - 'app/src/main/java/com/cc/desktoppet/FloatingPetService.java'
       - '.github/workflows/android.yml'
 
 jobs:
@@ -25,6 +25,11 @@ jobs:
         run: |
           mkdir -p project/app/src/main/res/drawable
           cp app/src/main/res/drawable/cc_pet.png project/app/src/main/res/drawable/cc_pet.png
+
+      - name: Copy updated Java source
+        run: |
+          mkdir -p project/app/src/main/java/com/cc/desktoppet
+          cp app/src/main/java/com/cc/desktoppet/FloatingPetService.java project/app/src/main/java/com/cc/desktoppet/FloatingPetService.java
 
       - name: Set up Java
         uses: actions/setup-java@v4
