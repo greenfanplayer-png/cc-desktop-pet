@@ -6,6 +6,8 @@ on:
   push:
     paths:
       - 'cc-desktop-pet-project.zip'
+      - 'cc_pet.png'
+      - 'app/src/main/res/drawable/cc_pet.png'
       - '.github/workflows/android.yml'
 
 jobs:
@@ -18,6 +20,11 @@ jobs:
       - name: Unpack Android project
         run: |
           unzip -q cc-desktop-pet-project.zip -d project
+
+      - name: Copy CC character image
+        run: |
+          mkdir -p project/app/src/main/res/drawable
+          cp app/src/main/res/drawable/cc_pet.png project/app/src/main/res/drawable/cc_pet.png
 
       - name: Set up Java
         uses: actions/setup-java@v4
