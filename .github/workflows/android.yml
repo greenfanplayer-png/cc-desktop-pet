@@ -7,6 +7,7 @@ on:
     paths:
       - 'cc-desktop-pet-project.zip'
       - 'app/src/main/res/drawable/cc_pet.png'
+      - 'app/src/main/res/drawable/cc_pet_blink.png'
       - 'app/src/main/java/com/cc/desktoppet/FloatingPetService.java'
       - '.github/workflows/android.yml'
 
@@ -21,10 +22,11 @@ jobs:
         run: |
           unzip -q cc-desktop-pet-project.zip -d project
 
-      - name: Copy CC character image
+      - name: Copy CC character images
         run: |
           mkdir -p project/app/src/main/res/drawable
           cp app/src/main/res/drawable/cc_pet.png project/app/src/main/res/drawable/cc_pet.png
+          cp app/src/main/res/drawable/cc_pet_blink.png project/app/src/main/res/drawable/cc_pet_blink.png
 
       - name: Copy updated Java source
         run: |
